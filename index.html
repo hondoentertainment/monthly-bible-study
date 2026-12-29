@@ -110,6 +110,10 @@
             Every <strong>first Sunday of the month</strong> — one study, many churches,
             rooted in Scripture and shaped by fellowship.
           </p>
+          <p class="next-date" data-next hidden>
+            <span class="next-date__count" data-next-count></span>
+            <time data-next-date></time> · 4 PM PT
+          </p>
           <div class="hero__actions">
             <a
               class="btn btn--primary partiful-invite"
@@ -132,6 +136,9 @@
             you and share location details.
           </p>
           <ul class="info-list">
+            <li data-next hidden>
+              <span class="info-list__label">Next</span> <time data-next-date></time>
+            </li>
             <li>
               <span class="info-list__label">When</span> First Sunday of every month ·
               4 PM PT
@@ -146,7 +153,12 @@
               rel="noopener noreferrer"
               >Open Partiful invite</a
             >
+            <a class="btn btn--ghost" href="gatherings.ics">Add to calendar</a>
           </div>
+          <p class="gathering-note">
+            The calendar repeats on every first Sunday. If a date moves, the Partiful
+            invite has the change.
+          </p>
         </div>
       </section>
 
@@ -225,32 +237,7 @@
             <h2 class="section__title">Study passages</h2>
           </div>
           <div id="verses-covered" class="study-passages">
-            <section class="study-session" aria-labelledby="study-2026-05-03">
-              <h3 class="study-session__date" id="study-2026-05-03">
-                <time datetime="2026-05-03">May 3, 2026</time>
-              </h3>
-              <blockquote
-                class="verse"
-                cite="https://www.biblegateway.com/passage/?search=1+Thessalonians+5%3A11&version=NIV"
-              >
-                <p class="verse__text">
-                  “Therefore encourage one another and build each other up, just as in
-                  fact you are doing.”
-                </p>
-                <footer class="verse__ref">1 Thessalonians 5:11 (NIV)</footer>
-              </blockquote>
-              <blockquote
-                class="verse verse--secondary"
-                cite="https://www.biblegateway.com/passage/?search=Ephesians+4%3A29&version=NIV"
-              >
-                <p class="verse__text">
-                  “Do not let any unwholesome talk come out of your mouths, but only
-                  what is helpful for building others up according to their needs,
-                  that it may benefit those who listen.”
-                </p>
-                <footer class="verse__ref">Ephesians 4:29 (NIV)</footer>
-              </blockquote>
-            </section>
+            <noscript><p>Turn on JavaScript to see the passages.</p></noscript>
           </div>
         </div>
       </section>
@@ -399,6 +386,7 @@
       <p class="lightbox__caption"></p>
     </div>
 
+    <script src="js/schedule.js"></script>
     <script src="js/config.js"></script>
     <script src="js/main.js"></script>
   </body>
