@@ -4,6 +4,8 @@ The site for the Little Red Hen Chapter, which meets on the first Sunday of ever
 
 The page works out the next first Sunday by itself, using the date in Seattle. **Add to calendar** gives visitors `gatherings.ics`, which repeats every month.
 
+**Prepare for study** (`prepare.html`) opens any passage in the Bible. Visitors read it in context, tap verses to mark them, write notes under four questions, and print a sheet to bring. Notes stay in their browser. A host can add questions and copy a link that opens the same study for everyone. The questions travel in the part of the address after `#`, so nothing is stored on a server.
+
 ## Updating it
 
 Everything that changes is in `js/config.js`.
@@ -17,6 +19,10 @@ Everything that changes is in `js/config.js`.
 Run `npm test` afterwards. It catches a mistyped date, a missing photo and a photo with no description.
 
 If the day or time changes for good, update `js/schedule.js`, `gatherings.ics` and the wording in `index.html`. For a one-time change, use the Partiful invite. The page tells visitors to check it.
+
+## The Bible text
+
+`bible/` holds the [World English Bible](https://worldenglish.bible), which is in the public domain, one file for each book. `tools/build_bible.py` makes the files and says where the source is. Footnotes are left out.
 
 ## Run it
 

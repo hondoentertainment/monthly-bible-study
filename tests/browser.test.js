@@ -46,3 +46,52 @@ test('fits a phone and the menu opens', async (t) => {
   await page.click('#nav-panel a[href="#faqs"]');
   assert.equal(await page.getAttribute('.nav__toggle', 'aria-expanded'), 'false');
 });
+
+const prepare = url.replace('index.html', 'prepare.html');
+
+test('a passage is read in context, marked, noted and still there after a reload', async (t) => {
+  const page = await open(t);
+  await page.click('.verse__prepare >> nth=1');
+  await page.waitForSelector('[data-v="EPH 4:29"]');
+  assert.equal(await page.locator('#reader .v').count(), 1);
+  await page.click('text=Read the whole chapter');
+  assert.equal(await page.locator('#reader .vn').count(), 32);
+  await page.click('[data-v="EPH 4:29"] .vn');
+  await page.fill('[aria-label="Note on Ephesians 4:29"]', 'speech that gives grace');
+  await page.fill('[aria-label="What does it say?"]', '<b>Build up</b>');
+  await page.reload();
+  await page.waitForSelector('.v.is-marked');
+  assert.equal(await page.inputValue('[aria-label="What does it say?"]'), '<b>Build up</b>');
+  await page.emulateMedia({ media: 'print' });
+  await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
+  const sheet = await page.innerText('#sheet');
+  assert.match(sheet, /speech that gives grace/);
+  assert.match(sheet, /<b>Build up<\/b>/);
+  assert.ok(await page.isHidden('#study'));
+});
+
+test('a host’s link opens the study with its questions and none of their notes', async (t) => {
+  const host = await open(t);
+  await host.goto(prepare);
+  await host.fill('#ref', 'Jo 3');
+  await host.keyboard.press('Enter');
+  assert.match(await host.textContent('#find-error'), /isn’t a book/);
+  await host.fill('#ref', 'ps 1');
+  await host.keyboard.press('Enter');
+  await host.waitForSelector('.b-q2');
+  await host.fill('[aria-label="What does it say?"]', 'private');
+  await host.click('#host summary');
+  await host.fill('#host-title', 'Two ways');
+  await host.fill('#host-questions', 'What is the tree like?\n\nWho is the chaff?');
+  const link = await host.inputValue('#host-link');
+  const guest = await open(t, { viewport: { width: 360, height: 700 } });
+  await guest.goto(link);
+  await guest.waitForSelector('.b-q2');
+  assert.equal(await guest.textContent('h1'), 'Two ways');
+  assert.equal(await guest.locator('.prep-question').count(), 2);
+  assert.equal(await guest.inputValue('[aria-label="What does it say?"]'), '');
+  assert.ok(await guest.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await guest.goto('about:blank');
+  await guest.goto(link.slice(0, -20));
+  assert.match(await guest.textContent('#find-error'), /incomplete/);
+});

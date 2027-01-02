@@ -5,7 +5,7 @@
   "description": "Site for the Christian Dance Community Monthly Bible Study.",
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "test": "node --test tests/schedule.test.js",
+    "test": "node --test tests/schedule.test.js tests/passages.test.js",
     "test:e2e": "node --test tests/browser.test.js"
   },
   "devDependencies": {
