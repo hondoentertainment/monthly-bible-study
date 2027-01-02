@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2a1719" />
+    <meta
+      name="description"
+      content="Read a passage in context, mark verses and write notes to bring to the Monthly Bible Study."
+    />
+    <title>Prepare for study · Christian Dance Community Monthly Bible Study</title>
+    <link rel="canonical" href="https://monthly-bible-study.vercel.app/prepare.html" />
+    <link rel="icon" href="images/little-red-hen-edition.png" type="image/png" />
+    <meta property="og:title" content="Prepare for the Monthly Bible Study" />
+    <meta
+      property="og:description"
+      content="Read the passage in context, mark verses and write notes to bring."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/prepare.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="prep-top">
+      <div class="container">
+        <a href="index.html">← Monthly Bible Study</a>
+      </div>
+    </header>
+
+    <main id="main" class="container prep">
+      <div class="prep-intro">
+        <h1 class="section__title" id="title">Prepare for study</h1>
+        <p class="section__intro">
+          Read the passage where it sits, mark what stands out and write a few notes to
+          bring. Notes stay in this browser.
+        </p>
+        <form id="find" class="prep-find">
+          <label for="ref">Passage</label>
+          <input id="ref" type="text" autocomplete="off" placeholder="Ephesians 4:25-32; Psalm 1" aria-describedby="find-error" />
+          <button type="submit" class="btn btn--primary">Read</button>
+        </form>
+        <p id="find-error" class="prep-error" role="alert"></p>
+        <div id="suggest" class="prep-suggest"></div>
+        <noscript><p>This page needs JavaScript.</p></noscript>
+      </div>
+
+      <div id="study" class="prep-study" hidden>
+        <section class="prep-read" aria-labelledby="read-title">
+          <h2 id="read-title" class="prep-h">Read</h2>
+          <p class="prep-hint">Tap a verse to mark it.</p>
+          <div id="reader"></div>
+          <p class="prep-hint">
+            World English Bible, a modern translation in the public domain. Compare it with
+            your own.
+          </p>
+        </section>
+
+        <section class="prep-notes" aria-labelledby="notes-title">
+          <h2 id="notes-title" class="prep-h">My notes</h2>
+          <p id="saved" class="prep-hint" role="status"></p>
+          <div id="marked"></div>
+          <div id="steps"></div>
+          <div id="questions"></div>
+          <div class="prep-actions">
+            <button type="button" id="print" class="btn btn--primary">Print my sheet</button>
+            <button type="button" id="copy" class="btn btn--ghost">Copy as text</button>
+            <button type="button" id="clear" class="btn btn--ghost">Delete these notes</button>
+          </div>
+        </section>
+
+        <details id="host" class="prep-host">
+          <summary>Hosting? Send everyone this study</summary>
+          <p class="prep-hint">
+            Makes a link that opens this passage with your questions beside it. Your own notes
+            are not in it.
+          </p>
+          <label for="host-title">Title, if it has one</label>
+          <input id="host-title" type="text" maxlength="100" />
+          <label for="host-questions">Questions, one on each line</label>
+          <textarea id="host-questions" rows="5" maxlength="4000"></textarea>
+          <button type="button" id="host-copy" class="btn btn--primary">Copy study link</button>
+          <label for="host-link" class="prep-hint">Study link</label>
+          <input id="host-link" type="text" readonly />
+        </details>
+      </div>
+    </main>
+    <div id="sheet" class="sheet" aria-hidden="true"></div>
+
+    <script src="bible/index.js"></script>
+    <script src="js/schedule.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/passages.js"></script>
+    <script src="js/prepare.js"></script>
+  </body>
+</html>

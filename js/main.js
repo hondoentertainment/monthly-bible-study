@@ -47,6 +47,10 @@
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       footer.append(link);
+      const prepare = el('a', 'verse__prepare', 'Read and take notes');
+      prepare.href = 'prepare.html#read=' + encodeURIComponent(passage.ref);
+      prepare.setAttribute('aria-label', 'Read and take notes on ' + passage.ref);
+      footer.append(' · ', prepare);
       quote.append(footer);
       section.append(quote);
     });

@@ -1,0 +1,86 @@
+.prep-top { background: var(--color-sacred-deep); padding: 0.9rem 0; }
+.prep-top a { color: var(--color-cream); font-family: var(--font-sans); }
+.prep { padding-block: 2.5rem 4rem; }
+.prep-intro { max-width: 44rem; }
+.prep input, .prep textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  color: inherit;
+  background: #fffefb;
+  border: 1px solid #8d8271;
+  border-radius: 8px;
+}
+.prep textarea { resize: vertical; line-height: 1.5; }
+.prep :is(input, textarea, button, a, summary):focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.prep-find { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.prep-find label { font: 600 0.95rem var(--font-sans); }
+.prep-find input { flex: 1 1 14rem; width: auto; min-width: 0; }
+.prep-error { color: var(--color-accent-hover); margin: 0.6rem 0; }
+.prep-error:empty { display: none; }
+.prep-hint { font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.5; color: var(--color-ink-muted); margin: 0.3rem 0 0.6rem; }
+.prep-hint:empty { display: none; }
+.prep-suggest p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.8rem 0 0; }
+.prep-suggest .prep-hint { margin: 0; }
+.prep-chip {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.9rem;
+  font: 500 0.9rem var(--font-sans);
+  color: var(--color-sacred-deep);
+  background: #fffefb;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.prep-study { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+.prep-study[hidden] { display: none; }
+.prep-study > * { min-width: 0; }
+.prep-h { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.2; margin: 0; }
+.prep-study h3 { font: 600 1.05rem var(--font-sans); margin: 1.6rem 0 0.3rem; }
+.prep-study h4 { font: 600 0.9rem var(--font-sans); margin: 1.2rem 0 0.3rem; color: var(--color-ink-muted); }
+.prep-passage p { font-size: 1.15rem; line-height: 1.85; margin: 0 0 0.9rem; }
+.prep-passage .b-q1, .prep-passage .b-q2 { margin: 0; padding-left: 1.5rem; text-indent: -1rem; }
+.prep-passage .b-q2 { padding-left: 2.75rem; }
+.prep-passage .b-d { color: var(--color-ink-muted); }
+.v { cursor: pointer; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.v.is-around { color: #6b6255; }
+.v.is-marked { background: #f7df9f; color: var(--color-ink); }
+.vn {
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  padding: 0 0.2rem;
+  font: 600 0.75rem var(--font-sans);
+  text-indent: 0;
+  color: var(--color-accent-hover);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.prep-link { padding: 0.5rem 0; font: 500 0.95rem var(--font-sans); color: var(--color-accent-hover); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.prep-mark { display: grid; gap: 0.4rem; margin: 0.8rem 0; padding-left: 0.9rem; border-left: 4px solid #f0cd75; }
+.prep-question { margin: 1rem 0 0.4rem; overflow-wrap: anywhere; }
+.prep-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.prep-host { padding: 1.2rem; background: var(--color-parchment-dim); border-radius: var(--radius); }
+.prep-host summary { font: 600 1rem var(--font-sans); cursor: pointer; }
+.prep-host label { display: block; margin: 0.9rem 0 0.3rem; font: 600 0.9rem var(--font-sans); }
+.prep-host .btn { margin-top: 0.9rem; }
+.sheet { display: none; }
+@media (min-width: 900px) {
+  .prep-study { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .prep-read { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding-right: 1rem; }
+  .prep-host { grid-column: 1 / -1; }
+}
+@media print {
+  body { background: none; }
+  .prep, .prep-top, .skip-link { display: none; }
+  .sheet { display: block; font-size: 11pt; line-height: 1.5; }
+  .sheet h1 { font-size: 20pt; margin: 0 0 8pt; }
+  .sheet h2, .sheet h3 { font: 600 11pt var(--font-sans); margin: 12pt 0 3pt; break-after: avoid; }
+  .sheet p { margin: 0 0 6pt; }
+  .sheet .b-q1, .sheet .b-q2 { margin: 0; padding-left: 14pt; }
+  .sheet .b-q2 { padding-left: 28pt; }
+  .sheet .vn { min-width: 0; min-height: 0; font-size: 7pt; vertical-align: super; }
+  .sheet .v.is-marked { background: none; text-decoration: underline; }
+  .sheet__text { white-space: pre-wrap; }
+  .sheet__foot { font-size: 9pt; color: #555; }
+}
